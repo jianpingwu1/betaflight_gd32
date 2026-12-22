@@ -49,6 +49,7 @@ typedef enum {
     ACC_LSM6DSO,
     ACC_LSM6DSV16X,
     ACC_SH5001,
+    ACC_LSM6DSK320X,
     ACC_VIRTUAL
 } accelerationSensor_e;
 
