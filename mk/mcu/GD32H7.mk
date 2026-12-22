@@ -112,11 +112,11 @@ DEVICE_FLAGS += -DUSE_STDPERIPH_DRIVER
 #Flags
 ARCH_FLAGS      = -mthumb -mcpu=cortex-m7 -mfloat-abi=hard -mfpu=fpv5-sp-d16 -fsingle-precision-constant
 
-ifeq ($(TARGET_MCU),GD32H757VI)
+ifeq ($(TARGET_MCU),GD32H757VM)
 DEVICE_FLAGS       += -DGD32H757 -DGD32H7XXV
-DEFAULT_LD_SCRIPT  = $(LINKER_DIR)/gd32h757xi_flash.ld
+DEFAULT_LD_SCRIPT  = $(LINKER_DIR)/gd32h757xm_flash.ld
 STARTUP_SRC        = startup/GD32/startup_gd32h757.S
-MCU_FLASH_SIZE     := 2048
+MCU_FLASH_SIZE     := 3840
 
 else
 $(error Unknown MCU for H7 target)
