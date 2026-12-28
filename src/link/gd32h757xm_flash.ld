@@ -1,12 +1,12 @@
 /*
 *****************************************************************************
 **
-**  File        : gd32_flash_h757xi.ld
+**  File        : gd32h757xm_flash.ld
 **
-**  Abstract    : Linker script for GD32H757xI Device with
-**                2048KByte FLASH, 512KByte AXI SRAM, 512KByte Shared SRAM
+**  Abstract    : Linker script for GD32H757xM Device with
+**                3840KByte FLASH, 512KByte AXI SRAM, 512KByte Shared SRAM
 **
-**  Target      : GD32F460xg
+**  Target      : GD32H757xM
 **
 **  Environment : Arm gcc toolchain
 **
@@ -14,10 +14,10 @@
 */
 
 /*
-0x08000000 to 0x080FFFFF   1024K full flash,
-0x08000000 to 0x08003FFF   16K isr vector, startup code,
-0x08004000 to 0x08007FFF   16K config,                  // FLASH_Sector_1
-0x08008000 to 0x080FFFFF   992K firmware,
+0x08000000 to 0x083BFFFF   3840K full flash,
+0x08000000 to 0x0801FFFF   128K isr vector, startup code,
+0x08020000 to 0x0803FFFF   128K config,
+0x08040000 to 0x083BFFFF   3584K firmware,
 */
 
 /* memory map */
@@ -25,7 +25,7 @@ MEMORY
 {
     FLASH (rx)            : ORIGIN = 0x08000000, LENGTH = 128K
     FLASH_CONFIG (r)      : ORIGIN = 0x08020000, LENGTH = 128K
-    FLASH1 (rx)           : ORIGIN = 0x08040000, LENGTH = 1792K
+    FLASH1 (rx)           : ORIGIN = 0x08040000, LENGTH = 3584K
 
     SYSTEM_MEMORY (rx)    : ORIGIN = 0x1FF00000, LENGTH = 64K
 
